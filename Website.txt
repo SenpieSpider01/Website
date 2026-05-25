@@ -1,0 +1,1508 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Project Horizon // Digital-to-Skill Catalyst</title>
+<style>
+/* --- 10. UNIVERSAL ARCHITECTURE & CORE FRAMEWORKS --- */
+:root {
+--font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+--font-mono: SFMono-Regular, Consolas, "Liberation Mono", Menlo, monospace;
+
+/* Dark Theme Variables (Default) */
+--bg-primary: #0a0b10;
+--bg-secondary: #121420;
+--bg-surface: rgba(25, 28, 41, 0.6);
+--border-color: rgba(255, 255, 255, 0.08);
+--text-primary: #f3f4f6;
+--text-secondary: #9ca3af;
+--text-muted: #6b7280;
+
+/* Accent Glows */
+--accent-technical: #00f2fe;
+--accent-creative: #ff007f;
+--accent-cognitive: #39ff14;
+--accent-systemic: #ffb703;
+--accent-glow: rgba(0, 242, 254, 0.25);
+
+--radius-sm: 6px;
+--radius-md: 12px;
+--radius-lg: 20px;
+--transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+[data-theme="light"] {
+--bg-primary: #f4f6f9;
+--bg-secondary: #ffffff;
+--bg-surface: rgba(235, 240, 245, 0.7);
+--border-color: rgba(0, 0, 0, 0.08);
+--text-primary: #111827;
+--text-secondary: #4b5563;
+--text-muted: #9ca3af;
+--accent-glow: rgba(0, 242, 254, 0.15);
+}
+
+* {
+box-sizing: border-box;
+margin: 0;
+padding: 0;
+}
+
+body {
+font-family: var(--font-sans);
+background-color: var(--bg-primary);
+color: var(--text-primary);
+line-height: 1.6;
+overflow-x: hidden;
+transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Fluid Layout Framework */
+.container {
+width: 100%;
+max-width: 1400px;
+margin: 0 auto;
+padding: 0 24px;
+}
+
+/* Glassmorphism utility */
+.glass {
+background: var(--bg-surface);
+backdrop-filter: blur(12px);
+-webkit-backdrop-filter: blur(12px);
+border: 1px solid var(--border-color);
+border-radius: var(--radius-md);
+}
+
+/* App-wide Navigation */
+.nexus-nav {
+position: sticky;
+top: 0;
+z-index: 1000;
+background: rgba(10, 11, 16, 0.8);
+backdrop-filter: blur(12px);
+border-bottom: 1px solid var(--border-color);
+}
+.nexus-inner {
+display: flex;
+justify-content: space-between;
+align-items: center;
+height: 70px;
+}
+.logo {
+font-weight: 800;
+font-size: 1.3rem;
+letter-spacing: -0.5px;
+background: linear-gradient(90deg, var(--accent-technical), var(--accent-creative));
+-webkit-background-clip: text;
+-webkit-text-fill-color: transparent;
+}
+.nav-links {
+display: flex;
+gap: 16px;
+list-style: none;
+}
+.nav-links a {
+color: var(--text-secondary);
+text-decoration: none;
+font-size: 0.9rem;
+font-weight: 500;
+padding: 6px 12px;
+border-radius: var(--radius-sm);
+transition: var(--transition);
+}
+.nav-links a:hover, .nav-links a.active {
+color: var(--text-primary);
+background: var(--border-color);
+}
+.theme-toggle {
+background: none;
+border: 1px solid var(--border-color);
+color: var(--text-primary);
+padding: 8px 12px;
+border-radius: var(--radius-sm);
+cursor: pointer;
+font-size: 0.85rem;
+}
+
+/* Architecture Modules Layout Setup */
+main { padding: 40px 0 100px; }
+.module-view { display: none; }
+.module-view.active { display: block; }
+
+/* Typography Global components */
+.section-title {
+font-size: 2rem;
+margin-bottom: 8px;
+font-weight: 800;
+letter-spacing: -0.5px;
+}
+.section-desc {
+color: var(--text-secondary);
+margin-bottom: 32px;
+max-width: 600px;
+}
+
+/* --- 1. THE COMMAND CENTER (HOME) --- */
+.hero-engine {
+position: relative;
+padding: 80px 40px;
+text-align: center;
+overflow: hidden;
+border-radius: var(--radius-lg);
+margin-bottom: 40px;
+}
+.particle-grid {
+position: absolute;
+top: 0; left: 0; width: 100%; height: 100%;
+background-image: radial-gradient(var(--border-color) 1px, transparent 1px);
+background-size: 20px 20px;
+opacity: 0.5;
+z-index: 0;
+pointer-events: none;
+}
+.kinetic-text {
+font-size: 3.5rem;
+font-weight: 900;
+line-height: 1.1;
+background: linear-gradient(135deg, #fff 0%, var(--text-muted) 100%);
+-webkit-background-clip: text;
+-webkit-text-fill-color: transparent;
+z-index: 1;
+position: relative;
+margin-bottom: 16px;
+}
+[data-theme="light"] .kinetic-text {
+background: linear-gradient(135deg, #111 0%, #666 100%);
+-webkit-background-clip: text;
+-webkit-text-fill-color: transparent;
+}
+.cycler-container {
+font-family: var(--font-mono);
+font-size: 1.2rem;
+color: var(--accent-technical);
+min-height: 30px;
+z-index: 1;
+position: relative;
+}
+.telemetry-deck {
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+gap: 20px;
+margin-bottom: 40px;
+}
+.counter-card {
+padding: 24px;
+text-align: left;
+position: relative;
+overflow: hidden;
+}
+.counter-card::before {
+content: ''; position: absolute; top:0; left:0; width: 4px; height: 100%; background: var(--accent-technical);
+}
+.counter-card:nth-child(2)::before { background: var(--accent-creative); }
+.counter-card:nth-child(3)::before { background: var(--accent-cognitive); }
+.counter-card:nth-child(4)::before { background: var(--accent-systemic); }
+.counter-val {
+font-size: 2.2rem;
+font-weight: 700;
+font-family: var(--font-mono);
+margin-bottom: 4px;
+}
+.counter-lbl {
+font-size: 0.85rem;
+color: var(--text-secondary);
+text-transform: uppercase;
+letter-spacing: 0.5px;
+}
+.preview-split {
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(450px, 1fr));
+gap: 24px;
+margin-bottom: 40px;
+}
+.preview-panel { padding: 24px; }
+.preview-panel h3 { margin-bottom: 20px; font-size: 1.1rem; color: var(--text-secondary); }
+
+/* Custom SVGs and CSS structural graphics */
+.pyramid-container {
+display: flex;
+flex-direction: column;
+gap: 8px;
+height: 220px;
+justify-content: center;
+}
+.pyramid-layer {
+height: 34px;
+background: linear-gradient(90deg, var(--accent-technical), transparent);
+display: flex;
+align-items: center;
+padding-left: 16px;
+font-family: var(--font-mono);
+font-size: 0.85rem;
+border-radius: var(--radius-sm);
+transition: transform 0.3s ease;
+}
+.pyramid-layer:hover { transform: scale(1.02); }
+.pyramid-layer:nth-child(2) { width: 85%; background: linear-gradient(90deg, var(--accent-creative), transparent); }
+.pyramid-layer:nth-child(3) { width: 70%; background: linear-gradient(90deg, var(--accent-cognitive), transparent); }
+.pyramid-layer:nth-child(4) { width: 55%; background: linear-gradient(90deg, var(--accent-systemic), transparent); }
+
+.donut-chart-svg {
+display: block;
+margin: 0 auto;
+transform: rotate(-90deg);
+}
+.donut-ring { fill: none; stroke: var(--border-color); stroke-width: 4; }
+.donut-segment { fill: none; stroke-width: 4; stroke-dasharray: 0 100; transition: stroke-dasharray 1s ease; }
+
+.portal-matrix {
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+gap: 20px;
+}
+.portal-card {
+padding: 32px 24px;
+text-align: left;
+cursor: pointer;
+transition: var(--transition);
+position: relative;
+}
+.portal-card:hover {
+transform: translateY(-5px);
+box-shadow: 0 10px 30px var(--accent-glow);
+border-color: var(--accent-technical);
+}
+.portal-card h3 { margin-bottom: 8px; }
+.portal-card p { font-size: 0.9rem; color: var(--text-secondary); }
+
+/* --- 2. THE HABIT CALIBRATION CHAMBER (SURVEY) --- */
+.survey-container { max-width: 700px; margin: 0 auto; padding: 32px; }
+.survey-progress {
+display: flex;
+justify-content: space-between;
+margin-bottom: 40px;
+position: relative;
+}
+.survey-progress::before {
+content: ''; position: absolute; top: 50%; left: 0; width: 100%; height: 2px;
+background: var(--border-color); z-index: 1; transform: translateY(-50%);
+}
+.progress-line {
+position: absolute; top: 50%; left: 0; width: 0%; height: 2px;
+background: var(--accent-technical); z-index: 2; transform: translateY(-50%);
+transition: var(--transition);
+}
+.step-node {
+width: 36px; height: 36px; rounded: 50%; background: var(--bg-secondary);
+border: 2px solid var(--border-color); display: flex; align-items: center;
+justify-content: center; font-family: var(--font-mono); font-weight: bold;
+z-index: 3; border-radius: 50%; transition: var(--transition);
+font-size: 0.85rem;
+}
+.step-node.active { border-color: var(--accent-technical); color: var(--accent-technical); box-shadow: 0 0 10px var(--accent-glow); }
+.step-node.complete { background: var(--accent-technical); border-color: var(--accent-technical); color: var(--bg-primary); }
+
+.survey-step { display: none; }
+.survey-step.active { display: block; }
+
+.form-group { margin-bottom: 24px; }
+.form-group label { display: block; margin-bottom: 8px; font-weight: 600; font-size: 0.95rem; }
+
+.grid-selector {
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+gap: 12px;
+}
+.selector-btn {
+background: var(--bg-secondary);
+border: 1px solid var(--border-color);
+color: var(--text-primary);
+padding: 14px;
+border-radius: var(--radius-md);
+cursor: pointer;
+text-align: center;
+font-size: 0.9rem;
+transition: var(--transition);
+}
+.selector-btn:hover { border-color: var(--text-muted); }
+.selector-btn.selected {
+border-color: var(--accent-technical);
+background: rgba(0, 242, 254, 0.05);
+color: var(--accent-technical);
+}
+
+.range-container { position: relative; margin-top: 12px; }
+.glow-slider {
+-webkit-appearance: none;
+width: 100%;
+height: 6px;
+background: var(--border-color);
+border-radius: var(--radius-sm);
+outline: none;
+}
+.glow-slider::-webkit-slider-thumb {
+-webkit-appearance: none;
+width: 18px;
+height: 18px;
+border-radius: 50%;
+background: var(--accent-technical);
+cursor: pointer;
+box-shadow: 0 0 8px var(--accent-glow);
+transition: var(--transition);
+}
+.slider-meta {
+display: flex; justify-content: space-between; margin-top: 8px;
+font-family: var(--font-mono); font-size: 0.85rem; color: var(--text-secondary);
+}
+
+/* Alchemy Dual Grid */
+.alchemy-wrapper {
+display: grid;
+grid-template-columns: 1fr 40px 1fr;
+gap: 12px;
+align-items: center;
+}
+.alchemy-column {
+display: flex; flex-direction: column; gap: 8px;
+}
+.chip-item {
+padding: 10px 14px;
+background: var(--bg-secondary);
+border: 1px solid var(--border-color);
+border-radius: var(--radius-sm);
+font-size: 0.85rem;
+cursor: pointer;
+display: flex;
+justify-content: space-between;
+align-items: center;
+transition: var(--transition);
+}
+.chip-item.active {
+border-color: var(--accent-creative);
+background: rgba(255, 0, 127, 0.05);
+}
+.chip-badge {
+font-family: var(--font-mono);
+font-size: 0.75rem;
+background: var(--border-color);
+padding: 2px 6px;
+border-radius: 4px;
+}
+.chip-item.active .chip-badge {
+background: var(--accent-creative);
+color: white;
+}
+
+.survey-actions {
+display: flex; justify-content: space-between; margin-top: 40px;
+border-top: 1px solid var(--border-color); padding-top: 24px;
+}
+.btn {
+padding: 10px 20px; border-radius: var(--radius-sm); border: none;
+font-weight: 600; cursor: pointer; transition: var(--transition);
+font-size: 0.9rem;
+}
+.btn-primary { background: var(--accent-technical); color: var(--bg-primary); }
+.btn-primary:hover { opacity: 0.9; transform: translateY(-1px); }
+.btn-secondary { background: transparent; color: var(--text-secondary); border: 1px solid var(--border-color); }
+.btn-secondary:hover { color: var(--text-primary); border-color: var(--text-muted); }
+
+@keyframes shake {
+0%, 100% { transform: translateX(0); }
+20%, 60% { transform: translateX(-6px); }
+40%, 80% { transform: translateX(6px); }
+}
+.shake-error { animation: shake 0.4s ease-in-out; border-color: var(--accent-creative) !important; }
+
+/* Canvas Confetti Layer */
+#confetti-canvas {
+position: fixed; top:0; left:0; width:100vw; height:100vh;
+pointer-events: none; z-index: 2000;
+}
+
+/* --- 3. THE TELEMETRY CODEX (DATA TABLE/VIEW) --- */
+.kpi-matrix {
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+gap: 16px; margin-bottom: 32px;
+}
+.kpi-card { padding: 20px; border-radius: var(--radius-md); }
+.kpi-card h4 { font-size: 0.8rem; color: var(--text-secondary); text-transform: uppercase; margin-bottom: 6px; }
+.kpi-card p { font-size: 1.6rem; font-weight: 700; font-family: var(--font-mono); }
+
+.analytics-quadrant {
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(450px, 1fr));
+gap: 24px; margin-bottom: 40px;
+}
+.quadrant-chart { padding: 24px; min-height: 280px; }
+.quadrant-chart h3 { font-size: 1rem; color: var(--text-secondary); margin-bottom: 16px; }
+
+.bar-chart-flex { display: flex; flex-direction: column; gap: 12px; justify-content: center; height: 180px; }
+.bar-row { display: flex; align-items: center; font-size: 0.85rem; }
+.bar-lbl { width: 100px; text-overflow: ellipsis; overflow: hidden; white-space: nowrap; color: var(--text-secondary); }
+.bar-track { flex-grow: 1; height: 12px; background: var(--border-color); border-radius: 6px; overflow: hidden; margin: 0 12px; }
+.bar-fill { height: 100%; width: 0%; background: var(--accent-technical); transition: width 0.8s ease; }
+.bar-val { font-family: var(--font-mono); width: 40px; text-align: right; }
+
+/* The Ledger Table Configuration */
+.ledger-controls {
+display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; gap: 16px;
+}
+.search-input {
+background: var(--bg-surface); border: 1px solid var(--border-color); color: var(--text-primary);
+padding: 10px 16px; border-radius: var(--radius-sm); width: 100%; max-width: 320px; outline: none;
+}
+.search-input:focus { border-color: var(--accent-technical); }
+
+.table-wrapper { overflow-x: auto; border-radius: var(--radius-md); border: 1px solid var(--border-color); }
+.ledger-table { width: 100%; border-collapse: collapse; text-align: left; font-size: 0.9rem; background: var(--bg-surface); }
+.ledger-table th, .ledger-table td { padding: 14px 18px; border-bottom: 1px solid var(--border-color); }
+.ledger-table th { background: rgba(0,0,0,0.15); font-weight: 600; color: var(--text-secondary); cursor: pointer; }
+.ledger-table th:hover { color: var(--text-primary); }
+
+.glow-tag {
+padding: 2px 8px; border-radius: 4px; font-family: var(--font-mono); font-size: 0.75rem; font-weight: 600;
+}
+.glow-tag.high { background: rgba(57, 255, 20, 0.1); color: var(--accent-cognitive); border: 1px solid rgba(57,255,20,0.2); }
+.glow-tag.low { background: rgba(255, 0, 127, 0.1); color: var(--accent-creative); border: 1px solid rgba(255,0,127,0.2); }
+
+.purge-container { margin-top: 24px; display: flex; justify-content: flex-end; }
+.btn-purge {
+background: rgba(255, 0, 127, 0.1); color: var(--accent-creative); border: 1px solid rgba(255,0,127,0.3);
+position: relative; overflow: hidden;
+}
+.btn-purge .hold-progress {
+position: absolute; top:0; left:0; height:100%; width:0%; background: rgba(255, 0, 127, 0.2); pointer-events: none;
+}
+
+/* --- 4. COGNITIVE SYNAPSE INSIGHTS (DATA INSIGHTS) --- */
+.tab-array { display: flex; gap: 12px; margin-bottom: 24px; border-bottom: 1px solid var(--border-color); padding-bottom: 12px; }
+.tab-node {
+background: none; border: none; color: var(--text-secondary); font-weight: 600; font-size: 0.95rem;
+padding: 8px 16px; cursor: pointer; border-radius: var(--radius-sm); transition: var(--transition);
+}
+.tab-node.active { color: var(--accent-technical); background: var(--border-color); }
+.tab-pane { display: none; }
+.tab-pane.active { display: block; }
+
+.insight-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
+.insight-card { padding: 24px; border-radius: var(--radius-md); }
+.insight-card h4 { color: var(--accent-technical); font-family: var(--font-mono); margin-bottom: 12px; font-size: 0.85rem; text-transform: uppercase; }
+
+.platform-ecosystem-grid {
+display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 20px;
+}
+.ecosystem-card { padding: 24px; display: flex; gap: 20px; align-items: center; }
+.eco-meta { flex-grow: 1; }
+.eco-title { font-weight: 700; font-size: 1.1rem; margin-bottom: 4px; }
+.eco-archetype { font-family: var(--font-mono); font-size: 0.75rem; color: var(--accent-systemic); margin-bottom: 12px; }
+
+.leaderboard-stack { display: flex; flex-direction: column; gap: 12px; }
+.leader-row {
+display: flex; justify-content: space-between; align-items: center; padding: 12px 16px;
+background: var(--bg-surface); border: 1px solid var(--border-color); border-radius: var(--radius-sm);
+}
+.delta-badge {
+font-family: var(--font-mono); font-size: 0.8rem; padding: 2px 6px; border-radius: 4px;
+background: rgba(57, 255, 20, 0.1); color: var(--accent-cognitive);
+}
+
+/* --- 5. THE SKILLS ARCHETYPE EXPLORER --- */
+.archetype-controls { margin-bottom: 24px; }
+.hex-matrix-grid {
+display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 20px;
+}
+.dossier-card { padding: 24px; position: relative; border-left: 4px solid var(--accent-technical); }
+.dossier-card.creative { border-left-color: var(--accent-creative); }
+.dossier-card.cognitive { border-left-color: var(--accent-cognitive); }
+.dossier-card.systemic { border-left-color: var(--accent-systemic); }
+
+.dossier-metrics {
+margin: 16px 0; font-family: var(--font-mono); font-size: 0.85rem; color: var(--text-secondary);
+border-top: 1px solid var(--border-color); padding-top: 12px;
+}
+
+/* --- 6. SKILLBOT: NEURAL INTERFACE (AI CHAT) --- */
+.chat-container { max-width: 800px; margin: 0 auto; height: 550px; display: flex; flex-direction: column; }
+.chat-output {
+flex-grow: 1; padding: 24px; overflow-y: auto; display: flex; flex-direction: column; gap: 16px;
+border-bottom: 1px solid var(--border-color);
+}
+.chat-msg { max-width: 75%; padding: 12px 16px; border-radius: var(--radius-md); font-size: 0.95rem; line-height: 1.5; }
+.chat-msg.user { background: var(--border-color); align-self: flex-end; border-bottom-right-radius: 2px; }
+.chat-msg.bot { background: rgba(0, 242, 254, 0.06); border: 1px solid rgba(0, 242, 254, 0.15); align-self: flex-start; border-bottom-left-radius: 2px; }
+
+.ignition-chips { display: flex; gap: 8px; padding: 12px 24px; flex-wrap: wrap; }
+.prompt-pill {
+background: var(--bg-surface); border: 1px solid var(--border-color); color: var(--text-secondary);
+padding: 6px 12px; border-radius: 20px; font-size: 0.8rem; cursor: pointer; transition: var(--transition);
+}
+.prompt-pill:hover { border-color: var(--accent-technical); color: var(--text-primary); }
+
+.chat-input-area { display: flex; padding: 16px 24px; gap: 12px; }
+.chat-input-field {
+flex-grow: 1; background: var(--bg-secondary); border: 1px solid var(--border-color);
+color: var(--text-primary); padding: 12px 16px; border-radius: var(--radius-sm); outline: none;
+}
+.chat-input-field:focus { border-color: var(--accent-technical); }
+
+/* Pulsing Typing Indicator Animation */
+.typing-indicator { display: flex; gap: 4px; align-items: center; padding: 8px 12px; }
+.typing-dot { width: 6px; height: 6px; background: var(--text-muted); border-radius: 50%; opacity: 0.4; animation: pulse 1s infinite alternate; }
+.typing-dot:nth-child(2) { animation-delay: 0.2s; }
+.typing-dot:nth-child(3) { animation-delay: 0.4s; }
+@keyframes pulse { 0% { opacity: 0.3; } 100% { opacity: 1; } }
+
+/* --- 7. THE DIGITAL METAMORPHOSIS (INFOGRAPHIC) --- */
+.pipeline-container { position: relative; max-width: 700px; margin: 40px auto; padding-left: 40px; }
+.pipeline-container::before {
+content: ''; position: absolute; top:0; left:16px; width:2px; height:100%; background: var(--border-color);
+}
+.pipeline-step { position: relative; margin-bottom: 48px; }
+.pipeline-node {
+position: absolute; left: -33px; top: 4px; width: 24px; height: 24px; border-radius: 50%;
+background: var(--bg-primary); border: 2px solid var(--text-muted); transition: var(--transition);
+}
+.pipeline-step.active .pipeline-node { border-color: var(--accent-technical); background: var(--accent-technical); box-shadow: 0 0 10px var(--accent-glow); }
+.pipeline-content { padding: 20px; border-radius: var(--radius-md); }
+
+/* --- 8. THE LEXICON MATRIX (DIRECTORY) --- */
+.directory-layout { display: grid; grid-template-columns: 240px 1fr; gap: 32px; }
+.taxonomy-sidebar { display: flex; flex-direction: column; gap: 8px; }
+.taxonomy-btn {
+text-align: left; background: none; border: none; color: var(--text-secondary);
+padding: 8px 12px; border-radius: var(--radius-sm); cursor: pointer; font-size: 0.9rem; transition: var(--transition);
+}
+.taxonomy-btn.active, .taxonomy-btn:hover { background: var(--border-color); color: var(--text-primary); }
+
+.resource-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
+.resource-card { padding: 24px; display: flex; flex-direction: column; justify-content: space-between; }
+.resource-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 12px; }
+.badge-row { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 12px; }
+.micro-badge { font-family: var(--font-mono); font-size: 0.7rem; padding: 2px 6px; background: rgba(255,255,255,0.05); border-radius: 4px; color: var(--text-secondary); }
+.resource-link { align-self: flex-end; color: var(--accent-technical); text-decoration: none; font-size: 0.85rem; font-weight: 600; display: inline-flex; align-items: center; gap: 4px; transition: var(--transition); }
+.resource-card:hover .resource-link { transform: translate(2px, -2px); }
+
+/* --- 9. PROJECT BLUEPRINT (ABOUT) --- */
+.blueprint-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 24px; }
+.manifesto-panel { padding: 24px; border-radius: var(--radius-md); }
+.architect-card { padding: 32px; border-radius: var(--radius-md); text-align: center; }
+.avatar-sim { width: 80px; height: 80px; border-radius: 50%; background: linear-gradient(45deg, var(--accent-technical), var(--accent-creative)); margin: 0 auto 16px; }
+.competency-tags { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; margin-top: 16px; }
+
+.sitemap-node { font-family: var(--font-mono); font-size: 0.85rem; padding: 12px; background: var(--bg-surface); border-radius: var(--radius-sm); border-left: 2px solid var(--text-muted); margin-bottom: 6px; }
+
+/* Responsive Breakpoints Adaptation /
+@media(max-width: 768px) {
+.nav-links { display: none; } / Simplified mobile handling */
+.preview-split, .analytics-quadrant, .directory-layout { grid-template-columns: 1fr; }
+.alchemy-wrapper { grid-template-columns: 1fr; }
+.alchemy-wrapper div:nth-child(2) { display: none; }
+}
+</style>
+</head>
+<body>
+
+<nav class="nexus-nav">
+<div class="container nexus-inner">
+<div class="logo">PROJECT HORIZON</div>
+<ul class="nav-links">
+<li><a href="#" class="nav-node active" data-target="module-home">Command Center</a></li>
+<li><a href="#" class="nav-node" data-target="module-survey">Calibration Chamber</a></li>
+<li><a href="#" class="nav-node" data-target="module-codex">Telemetry Codex</a></li>
+<li><a href="#" class="nav-node" data-target="module-insights">Synapse Insights</a></li>
+<li><a href="#" class="nav-node" data-target="module-explorer">Archetype Explorer</a></li>
+<li><a href="#" class="nav-node" data-target="module-chat">SkillBot AI</a></li>
+<li><a href="#" class="nav-node" data-target="module-infographic">Metamorphosis</a></li>
+<li><a href="#" class="nav-node" data-target="module-directory">Lexicon Matrix</a></li>
+<li><a href="#" class="nav-node" data-target="module-about">Blueprint</a></li>
+</ul>
+<button class="theme-toggle" id="theme-btn">LIGHT MODE</button>
+</div>
+</nav>
+
+<canvas id="confetti-canvas"></canvas>
+
+<main class="container">
+
+<section id="module-home" class="module-view active">
+<div class="hero-engine glass">
+<div class="particle-grid"></div>
+<h1 class="kinetic-text">Transforming Passive Screen Time<br>Into Active Human Capital</h1>
+<div class="cycler-container" id="text-cycler">From Consuming to Creating...</div>
+</div>
+
+<div class="telemetry-deck">
+<div class="counter-card glass">
+<div class="counter-val" id="count-synapses">0</div>
+<div class="counter-lbl">Total Synapses Tracked</div>
+</div>
+<div class="counter-card glass">
+<div class="counter-val" id="count-roi">0%</div>
+<div class="counter-lbl">Net Positive ROI %</div>
+</div>
+<div class="counter-card glass">
+<div class="counter-val" id="count-velocity">0</div>
+<div class="counter-lbl">Creativity Velocity Index</div>
+</div>
+<div class="counter-card glass">
+<div class="counter-val" id="count-platform">N/A</div>
+<div class="counter-lbl">Dominant Ecosystem</div>
+</div>
+</div>
+
+<div class="preview-split">
+<div class="preview-panel glass">
+<h3>Skill Distribution Pyramid</h3>
+<div class="pyramid-container">
+<div class="pyramid-layer">Technical Assets</div>
+<div class="pyramid-layer">Creative Focus</div>
+<div class="pyramid-layer">Cognitive Impact</div>
+<div class="pyramid-layer">Systemic Orchestration</div>
+</div>
+</div>
+<div class="preview-panel glass">
+<h3>Ecosystem Distribution Preview</h3>
+<svg width="200" height="200" class="donut-chart-svg" viewBox="0 0 42 42">
+<circle class="donut-ring" cx="21" cy="21" r="15.91549430918954"></circle>
+<circle class="donut-segment" id="donut-seg-1" cx="21" cy="21" r="15.91549430918954" stroke="var(--accent-technical)"></circle>
+<circle class="donut-segment" id="donut-seg-2" cx="21" cy="21" r="15.91549430918954" stroke="var(--accent-creative)"></circle>
+</svg>
+</div>
+</div>
+
+<div class="portal-matrix">
+<div class="portal-card glass route-btn" data-target="module-survey">
+<h3>01 // Calibration Chamber</h3>
+<p>Onboard your digital profiles and configure basic telemetry vectors.</p>
+</div>
+<div class="portal-card glass route-btn" data-target="module-codex">
+<h3>02 // Telemetry Codex</h3>
+<p>Review the comprehensive global operational ledger framework architecture.</p>
+</div>
+<div class="portal-card glass route-btn" data-target="module-insights">
+<h3>03 // Synapse Insights</h3>
+<p>Examine cross-sectional macro dashboards profiling system trends.</p>
+</div>
+</div>
+</section>
+
+<section id="module-survey" class="module-view">
+<h2 class="section-title">Habit Calibration Chamber</h2>
+<p class="section-desc">Map metrics and isolate real-world masteries from algorithmic environments.</p>
+
+<div class="survey-container glass" id="survey-form-block">
+<div class="survey-progress">
+<div class="progress-line" id="survey-progress-line"></div>
+<div class="step-node active" data-step="1">1</div>
+<div class="step-node" data-step="2">2</div>
+<div class="step-node" data-step="3">3</div>
+</div>
+
+<div class="survey-step active" id="step-pane-1">
+<div class="form-group">
+<label>Target Age Variant</label>
+<div class="grid-selector" id="survey-age">
+<button class="selector-btn" data-val="13-17">Gen-Z (13-17)</button>
+<button class="selector-btn" data-val="18-24">Gen-Z (18-24)</button>
+<button class="selector-btn" data-val="25-34">Millennial (25-34)</button>
+<button class="selector-btn" data-val="35+">Senior Variant</button>
+</div>
+</div>
+<div class="form-group">
+<label>Primary Ecosystem</label>
+<div class="grid-selector" id="survey-platform">
+<button class="selector-btn" data-val="GitHub">GitHub</button>
+<button class="selector-btn" data-val="YouTube">YouTube</button>
+<button class="selector-btn" data-val="Reddit">Reddit</button>
+<button class="selector-btn" data-val="TikTok">TikTok</button>
+</div>
+</div>
+<div class="form-group">
+<label>Daily Exposure Vector (Screen Time)</label>
+<div class="range-container">
+<input type="range" class="glow-slider" id="survey-screentime" min="1" max="12" value="4">
+<div class="slider-meta">
+<span>1 Hour (Efficient)</span>
+<span id="slider-val-render">4 Hours</span>
+<span>12 Hours (Saturation)</span>
+</div>
+</div>
+</div>
+</div>
+
+<div class="survey-step" id="step-pane-2">
+<div class="form-group">
+<label>Select Your Dominant Activity Engine</label>
+<div class="alchemy-wrapper">
+<div class="alchemy-column" id="activity-grid">
+<div class="chip-item" data-act="Coding/Open Source">Coding <span class="chip-badge">+4 Tech</span></div>
+<div class="chip-item" data-act="Video/Media Creation">Media production <span class="chip-badge">+3 Creative</span></div>
+<div class="chip-item" data-act="Strategy/Gaming">Strategy Gaming <span class="chip-badge">+3 Systems</span></div>
+<div class="chip-item" data-act="Algorithmic Consumption">Doomscrolling <span class="chip-badge">-2 ROI</span></div>
+</div>
+<div style="text-align: center; color: var(--text-muted); font-size: 1.2rem;">⇄</div>
+<div class="alchemy-column">
+<div class="chip-item" style="pointer-events:none;">Technical Aptitude</div>
+<div class="chip-item" style="pointer-events:none;">Creative Velocity</div>
+<div class="chip-item" style="pointer-events:none;">Cognitive Synthesis</div>
+<div class="chip-item" style="pointer-events:none;">System Orchestration</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="survey-step" id="step-pane-3">
+<div class="form-group">
+<label>Perceived Creativity Index</label>
+<input type="range" class="glow-slider" id="slider-creativity" min="1" max="100" value="50">
+</div>
+<div class="form-group">
+<label>Cognitive Synthesis Coefficient</label>
+<input type="range" class="glow-slider" id="slider-cognitive" min="1" max="100" value="50">
+</div>
+<div class="form-group">
+<label>Deep-Dive Architectural Observations</label>
+<textarea class="search-input" id="survey-notes" style="max-width:100%; height:100px; font-family:var(--font-sans);" placeholder="Describe the implicit transmutation of your digital routine..."></textarea>
+</div>
+</div>
+
+<div class="survey-actions">
+<button class="btn btn-secondary" id="survey-prev" style="visibility: hidden;">Previous Step</button>
+<button class="btn btn-primary" id="survey-next">Next step</button>
+</div>
+</div>
+</section>
+
+<section id="module-codex" class="module-view">
+<h2 class="section-title">Telemetry Codex Ledger</h2>
+<p class="section-desc">High-fidelity dataset engine parsing internal storage nodes array maps.</p>
+
+<div class="kpi-matrix">
+<div class="kpi-card glass">
+<h4>Data Ingestion Matrix</h4>
+<p id="kpi-records">0</p>
+</div>
+<div class="kpi-card glass">
+<h4>Mean Screen Velocity</h4>
+<p id="kpi-avgtime">0.0h</p>
+</div>
+<div class="kpi-card glass">
+<h4>Net Cognitive Impact</h4>
+<p id="kpi-cognitive">0</p>
+</div>
+<div class="kpi-card glass">
+<h4>Creativity Coefficient</h4>
+<p id="kpi-creativity">0</p>
+</div>
+</div>
+
+<div class="analytics-quadrant">
+<div class="quadrant-chart glass">
+<h3>Engagement Density (Activity Profiles)</h3>
+<div class="bar-chart-flex" id="chart-activities"></div>
+</div>
+<div class="quadrant-chart glass">
+<h3>Ecosystem Prevalence Metrics</h3>
+<div class="bar-chart-flex" id="chart-platforms"></div>
+</div>
+</div>
+
+<div class="ledger-controls">
+<input type="text" class="search-input" id="table-search" placeholder="Filter ledger parameters...">
+<div class="purge-container">
+<button class="btn btn-purge" id="purge-btn">
+<div class="hold-progress" id="purge-progress"></div>
+<span>Purge Core Database [Hold 2s]</span>
+</button>
+</div>
+</div>
+
+<div class="table-wrapper">
+<table class="ledger-table" id="data-table">
+<thead>
+<tr>
+<th onclick="sortTable(0)">Timestamp ↕</th>
+<th onclick="sortTable(1)">Cohort Variant ↕</th>
+<th onclick="sortTable(2)">Platform Node ↕</th>
+<th onclick="sortTable(3)">Velocity (Hrs) ↕</th>
+<th onclick="sortTable(4)">Activity Mode ↕</th>
+<th onclick="sortTable(5)">Cognitive Impact ↕</th>
+</tr>
+</thead>
+<tbody id="table-body"></tbody>
+</table>
+</div>
+</section>
+
+<section id="module-insights" class="module-view">
+<h2 class="section-title">Cognitive Synapse Insights</h2>
+<p class="section-desc">Deep-dive analytical intelligence reporting pipelines parsing environment correlations.</p>
+
+<div class="tab-array">
+<button class="tab-node active" data-tab="pane-exec">Executive Matrix</button>
+<button class="tab-node" data-tab="pane-ecosystem">Ecosystem Profiling</button>
+<button class="tab-node" data-tab="pane-mastery">Mastery Deep Dive</button>
+</div>
+
+<div class="tab-pane active" id="pane-exec">
+<div class="insight-grid">
+<div class="insight-card glass">
+<h4>System Correlation Node Alpha</h4>
+<p>High exposure on GitHub pipelines generates a 22% upward translation variance inside Cognitive Synthesis Indexes across all tracking instances.</p>
+</div>
+<div class="insight-card glass">
+<h4>System Correlation Node Beta</h4>
+<p>Strategy Gaming activities manifest asymmetric positive correlations with System Orchestration metrics while neutralizing passive saturation profiles.</p>
+</div>
+</div>
+</div>
+
+<div class="tab-pane" id="pane-ecosystem">
+<div class="platform-ecosystem-grid">
+<div class="ecosystem-card glass">
+<div class="eco-meta">
+<div class="eco-title">GitHub Ecosystem</div>
+<div class="eco-archetype">ARCHETYPE: ENGINEERING VECTOR</div>
+<p style="font-size:0.85rem; color: var(--text-secondary);">Direct translation: Open Source management transmutating directly to operational asset production architectures.</p>
+</div>
+</div>
+<div class="ecosystem-card glass">
+<div class="eco-meta">
+<div class="eco-title">YouTube Ecosystem</div>
+<div class="eco-archetype">ARCHETYPE: MIXED RESIDUE FILTER</div>
+<p style="font-size:0.85rem; color: var(--text-secondary);">Bimodal performance profile: High variance variance tracking between intensive functional synthesis and simple runtime consumption.</p>
+</div>
+</div>
+</div>
+</div>
+
+<div class="tab-pane" id="pane-mastery">
+<div class="leaderboard-stack">
+<div class="leader-row">
+<span>1. System Architectural Engineering Frameworks</span>
+<span class="delta-badge">+42% Acceleration</span>
+</div>
+<div class="leader-row">
+<span>2. High-Performance Functional Logic Synthesis</span>
+<span class="delta-badge">+18% Velocity</span>
+</div>
+</div>
+</div>
+</section>
+
+<section id="module-explorer" class="module-view">
+<h2 class="section-title">Skills Archetype Explorer</h2>
+<p class="section-desc">Encyclopedic repository detailing internal transmutation pathways of systemic assets.</p>
+
+<div class="archetype-controls">
+<input type="text" class="search-input" id="explorer-search" placeholder="Query asset structures...">
+</div>
+
+<div class="hex-matrix-grid" id="explorer-grid">
+<div class="dossier-card glass technical" data-tags="technical coding infrastructure engineering">
+<h3>Technical Archetype Engine</h3>
+<p>Forged through structural code engineering and interface management paradigms.</p>
+<div class="dossier-metrics">Structural Synthesis Track: ACTIVE</div>
+</div>
+<div class="dossier-card glass creative" data-tags="creative editing design audio asset">
+<h3>Creative Design Matrix</h3>
+<p>Synthesized by asset generation interfaces, linear timeline production, and spatial design setups.</p>
+<div class="dossier-metrics">Structural Synthesis Track: ACTIVE</div>
+</div>
+<div class="dossier-card glass cognitive" data-tags="cognitive strategy thinking logic analysis">
+<h3>Cognitive Synthesis Core</h3>
+<p>Constructed via abstract system execution modeling, data pipeline sorting, and rule vector mapping.</p>
+<div class="dossier-metrics">Structural Synthesis Track: MINIMAL</div>
+</div>
+</div>
+</section>
+
+<section id="module-chat" class="module-view">
+<h2 class="section-title">SkillBot: Neural Core Interface</h2>
+<p class="section-desc">Pattern-matching conversational context system analyzing telemetry trends.</p>
+
+<div class="chat-container glass">
+<div class="chat-output" id="chat-box">
+<div class="chat-msg bot">System connection terminal online. Query internal telemetry trends or input operational parameters.</div>
+</div>
+<div class="ignition-chips">
+<button class="prompt-pill" onclick="triggerPill('/code-impact')">/code-impact</button>
+<button class="prompt-pill" onclick="triggerPill('/burnout-mitigation')">/burnout-mitigation</button>
+<button class="prompt-pill" onclick="triggerPill('/ecosystem-variant')">/ecosystem-variant</button>
+</div>
+<div class="chat-input-area">
+<input type="text" class="chat-input-field" id="chat-input" placeholder="Initiate neural context query loop...">
+<button class="btn btn-primary" id="chat-send">TRANSMIT</button>
+</div>
+</div>
+</section>
+
+<section id="module-infographic" class="module-view">
+<h2 class="section-title">The Digital Metamorphosis Scroll</h2>
+<p class="section-desc">Procedural trajectory tracing linear translation maps of runtime exposure values.</p>
+
+<div class="pipeline-container">
+<div class="pipeline-step active">
+<div class="pipeline-node"></div>
+<div class="pipeline-content glass">
+<h4>Phase I // Ambient Raw Consumption</h4>
+<p>Algorithmic engagement environments filter random variable telemetry nodes to tracking matrix setups.</p>
+</div>
+</div>
+<div class="pipeline-step active">
+<div class="pipeline-node"></div>
+<div class="pipeline-content glass">
+<h4>Phase II // Target Activation Trigger</h4>
+<p>Dynamic configuration adjustments establish interface interaction tracking inside the pipeline execution maps.</p>
+</div>
+</div>
+<div class="pipeline-step">
+<div class="pipeline-node"></div>
+<div class="pipeline-content glass">
+<h4>Phase III // Structural Human Capital Synthesis</h4>
+<p>Asymmetric translation vectors output architectural skill assets to the storage database runtime parameters.</p>
+</div>
+</div>
+</div>
+</section>
+
+<section id="module-directory" class="module-view">
+<h2 class="section-title">The Lexicon Matrix Directory</h2>
+<p class="section-desc">Clean functional access node arrays categorized across seven taxonomies.</p>
+
+<div class="directory-layout">
+<aside class="taxonomy-sidebar">
+<button class="taxonomy-btn active" data-tax="all">Universal View</button>
+<button class="taxonomy-btn" data-tax="dev">Development Engine</button>
+<button class="taxonomy-btn" data-tax="quant">Quantitative Science</button>
+<button class="taxonomy-btn" data-tax="creative">Visual Assets/Arts</button>
+</aside>
+<div class="resource-grid" id="directory-container">
+</div>
+</div>
+</section>
+
+<section id="module-about" class="module-view">
+<h2 class="section-title">Project Architectural Blueprint</h2>
+<p class="section-desc">System specification matrix validation layer and hackathon parameter tracking logs.</p>
+
+<div class="blueprint-grid">
+<div class="manifesto-panel glass">
+<h3>Operational Architecture Manifest</h3>
+<p style="font-size:0.9rem; margin-top:12px;">This application implements completely isolated local runtime operations with absolute zero external file dependencies or system tracking script setups.</p>
+<div class="sitemap-node" style="margin-top:16px;">System Core Matrix: Pure HTML5 Semantic Layout</div>
+<div class="sitemap-node">Logic Architecture: Vanilla ES6 Functional Mapping Loops</div>
+<div class="sitemap-node">Styling Pipeline: Fluid Structural Grid / Root Variables Matrix</div>
+</div>
+<div class="architect-card glass">
+<div class="avatar-sim"></div>
+<h3>YASH BALUNI</h3>
+<p style="font-size:0.85rem; color: var(--accent-technical); font-family:var(--font-mono);">PRINCIPAL SYSTEM ARCHITECT</p>
+<div class="competency-tags">
+<span class="micro-badge">Vanilla ES6+</span>
+<span class="micro-badge">CSS Grid Engine</span>
+<span class="micro-badge">Functional UX Matrix</span>
+</div>
+</div>
+</div>
+</section>
+
+</main>
+
+<script>
+/* --- DB MANAGEMENT ENGINE / DATA SEEDER --- */
+const STORAGE_KEY = "horizon_telemetry_payloads";
+
+const platformArchetypes = { "GitHub": "Engineering", "YouTube": "Mixed", "Reddit": "Systems", "TikTok": "Consumption" };
+
+function initializeDatabase() {
+let records = JSON.parse(localStorage.getItem(STORAGE_KEY));
+if (!records || records.length === 0) {
+records = [];
+const engines = ["Coding/Open Source", "Video/Media Creation", "Strategy/Gaming", "Algorithmic Consumption"];
+const ecosystems = ["GitHub", "YouTube", "Reddit", "TikTok"];
+const cohorts = ["13-17", "18-24", "25-34", "35+"];
+
+for (let i = 0; i < 38; i++) {
+const hrs = Math.floor(Math.random() * 11) + 1;
+const act = engines[Math.floor(Math.random() * engines.length)];
+const eco = ecosystems[Math.floor(Math.random() * ecosystems.length)];
+
+let impact = Math.floor(Math.random() * 45) + 30;
+if (eco === "GitHub" || act.includes("Coding")) impact += 20;
+if (eco === "TikTok") impact -= 25;
+
+records.push({
+timestamp: new Date(Date.now() - i * 3600000 * 4).toISOString().slice(0,16).replace('T',' '),
+age: cohorts[Math.floor(Math.random() * cohorts.length)],
+platform: eco,
+screentime: hrs,
+activity: act,
+cognitive: Math.min(100, Math.max(5, impact)),
+creativity: Math.floor(Math.random() * 60) + 35
+});
+}
+localStorage.setItem(STORAGE_KEY, JSON.stringify(records));
+}
+return records;
+}
+
+/* --- UI MODULE ROUTING NAVIGATION SYSTEM --- */
+const navNodes = document.querySelectorAll('.nav-node, .route-btn');
+const moduleViews = document.querySelectorAll('.module-view');
+
+navNodes.forEach(node => {
+node.addEventListener('click', (e) => {
+e.preventDefault();
+const target = node.getAttribute('data-target');
+
+moduleViews.forEach(view => view.classList.remove('active'));
+const activeView = document.getElementById(target);
+if(activeView) activeView.classList.add('active');
+
+document.querySelectorAll('.nav-node').forEach(n => n.classList.remove('active'));
+const mainNavMatch = document.querySelector(.nav-node[data-target="${target}"]`);
+if(mainNavMatch) mainNavMatch.classList.add('active');
+
+window.scrollTo({ top: 0, behavior: 'smooth' });
+renderAllDashboards();
+});
+});
+
+/* --- THE ADAPTIVE CHROMA ENGINE (THEME) --- */
+const themeBtn = document.getElementById('theme-btn');
+themeBtn.addEventListener('click', () => {
+const currentTheme = document.documentElement.getAttribute('data-theme');
+const targetTheme = currentTheme === 'dark' ? 'light' : 'dark';
+document.documentElement.setAttribute('data-theme', targetTheme);
+themeBtn.innerText = targetTheme === 'dark' ? 'LIGHT MODE' : 'DARK MODE';
+});
+
+/* --- MODULE 1: THE TEXT CYCLER ENGINE --- */
+const cyclerPhrases = [
+"From Scrolling to Coding...",
+"From Gaming to Strategizing...",
+"From Consuming to Creating..."
+ ];
+let cyclerIndex = 0;
+setInterval(() => {
+cyclerIndex = (cyclerIndex + 1) % cyclerPhrases.length;
+const targetEl = document.getElementById('text-cycler');
+if(targetEl) targetEl.innerText = cyclerPhrases[cyclerIndex];
+}, 3500);
+
+/* --- MODULE 2: PROGRESSIVE ONBOARDING FUNNEL --- */
+let activeStep = 1;
+const totalSteps = 3;
+
+// Form states tracking values
+let selectedAge = "";
+let selectedPlatform = "";
+let activeActivityChip = "";
+
+setupSelectorGroup('survey-age', (val) => selectedAge = val);
+setupSelectorGroup('survey-platform', (val) => selectedPlatform = val);
+
+function setupSelectorGroup(containerId, callback) {
+const container = document.getElementById(containerId);
+if(!container) return;
+container.addEventListener('click', (e) => {
+if(e.target.classList.contains('selector-btn')) {
+container.querySelectorAll('.selector-btn').forEach(b => b.classList.remove('selected'));
+e.target.classList.add('selected');
+callback(e.target.getAttribute('data-val'));
+}
+});
+}
+
+const screenTimeSlider = document.getElementById('survey-screentime');
+if(screenTimeSlider) {
+screenTimeSlider.addEventListener('input', (e) => {
+document.getElementById('slider-val-render').innerText = ``${e.target.value} Hours`;
+});
+}
+
+const chipItems = document.querySelectorAll('#activity-grid .chip-item');
+chipItems.forEach(chip => {
+chip.addEventListener('click', () => {
+chipItems.forEach(c => c.classList.remove('active'));
+chip.classList.add('active');
+activeActivityChip = chip.getAttribute('data-act');
+});
+});
+
+const nextBtn = document.getElementById('survey-next');
+const prevBtn = document.getElementById('survey-prev');
+
+nextBtn.addEventListener('click', () => {
+if (activeStep === 1 && (!selectedAge || !selectedPlatform)) {
+triggerStepValidationShake(1); return;
+}
+if (activeStep === 2 && !activeActivityChip) {
+triggerStepValidationShake(2); return;
+}
+
+if (activeStep < totalSteps) {
+activeStep++;
+updateSurveyUI();
+} else {
+commitSurveyPayload();
+}
+});
+
+prevBtn.addEventListener('click', () => {
+if (activeStep > 1) {
+activeStep--;
+updateSurveyUI();
+}
+});
+
+function triggerStepValidationShake(stepNum) {
+const targetPane = document.getElementById(step-pane-${stepNum}`);
+targetPane.classList.add('shake-error');
+setTimeout(() => targetPane.classList.remove('shake-error'), 400);
+}
+
+function updateSurveyUI() {
+document.querySelectorAll('.survey-step').forEach(p => p.classList.remove('active'));
+document.getElementById(step-pane-${activeStep}`).classList.add('active');
+
+document.querySelectorAll('.step-node').forEach(node => {
+const s = parseInt(node.getAttribute('data-step'));
+node.className = "step-node";
+if(s === activeStep) node.classList.add('active');
+if(s < activeStep) node.classList.add('complete');
+});
+
+document.getElementById('survey-progress-line').style.width = ${((activeStep - 1) / (totalSteps - 1)) * 100}%`;
+prevBtn.style.visibility = activeStep === 1 ? 'hidden' : 'visible';
+nextBtn.innerText = activeStep === totalSteps ? "INITIALIZE CATALYST" : "Next step";
+}
+
+function commitSurveyPayload() {
+const db = initializeDatabase();
+const newRecord = {
+timestamp: new Date().toISOString().slice(0,16).replace('T',' '),
+age: selectedAge,
+platform: selectedPlatform,
+screentime: parseInt(screenTimeSlider.value),
+activity: activeActivityChip,
+cognitive: parseInt(document.getElementById('slider-cognitive').value),
+creativity: parseInt(document.getElementById('slider-creativity').value)
+};
+db.unshift(newRecord);
+localStorage.setItem(STORAGE_KEY, JSON.stringify(db));
+
+triggerConfettiPayload();
+
+// Auto routing transition back to Codex
+setTimeout(() => {
+document.querySelectorAll('.nav-node[data-target="module-codex"]')[0].click();
+// reset survey
+activeStep = 1; updateSurveyUI();
+}, 1000);
+}
+
+function triggerConfettiPayload() {
+const canvas = document.getElementById('confetti-canvas');
+const ctx = canvas.getContext('2d');
+canvas.width = window.innerWidth; canvas.height = window.innerHeight;
+let particles = [];
+for(let i=0; i<60; i++) {
+particles.push({
+x: canvas.width/2, y: canvas.height/2,
+vx: (Math.random() - 0.5) * 12, vy: (Math.random() - 0.5) * 12 - 4,
+color: i % 2 === 0 ? '#00f2fe' : '#ff007f', r: Math.random()6+2
+});
+}
+function draw() {
+if(particles.length === 0) return;
+ctx.clearRect(0,0,canvas.width,canvas.height);
+particles.forEach((p, idx) => {
+p.x += p.vx; p.y += p.vy; p.vy += 0.2; // gravity simulation
+ctx.fillStyle = p.color; ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI2); ctx.fill();
+if(p.y > canvas.height) particles.splice(idx, 1);
+});
+requestAnimationFrame(draw);
+}
+draw();
+}
+
+/* --- DATA ANALYTICS & LEDGER RENDERING ENGINE --- */
+function renderAllDashboards() {
+const data = initializeDatabase();
+
+// Home counts
+document.getElementById('count-synapses').innerText = data.length * 4;
+document.getElementById('count-velocity').innerText = Math.floor(data.reduce((acc, r) => acc + r.creativity, 0) / data.length || 0);
+
+// Parse distribution dynamics
+let totalTime = 0, totalCog = 0, totalCre = 0;
+let platformCounts = {}, activityCounts = {};
+
+data.forEach(r => {
+totalTime += r.screentime;
+totalCog += r.cognitive;
+totalCre += r.creativity;
+platformCounts[r.platform] = (platformCounts[r.platform] || 0) + 1;
+activityCounts[r.activity] = (activityCounts[r.activity] || 0) + 1;
+});
+
+const avgTime = (totalTime / data.length || 0).toFixed(1);
+const avgCog = Math.floor(totalCog / data.length || 0);
+const avgCre = Math.floor(totalCre / data.length || 0);
+
+// Compute ROI
+const roiPercent = Math.min(100, Math.max(0, Math.floor((avgCog + avgCre) / (avgTime * 2))));
+document.getElementById('count-roi').innerText = ``${roiPercent}%`;
+
+// Find Dominant platform
+let maxPlatform = "None", maxVal = 0;
+Object.keys(platformCounts).forEach(k => { if(platformCounts[k] > maxVal) { maxVal = platformCounts[k]; maxPlatform = k; } });
+document.getElementById('count-platform').innerText = maxPlatform;
+
+// Update Codex KPIs
+document.getElementById('kpi-records').innerText = data.length;
+document.getElementById('kpi-avgtime').innerText = ${avgTime} Hours`;
+document.getElementById('kpi-cognitive').innerText = avgCog;
+document.getElementById('kpi-creativity').innerText = avgCre;
+
+// Render SVG Donut Configuration update dynamically
+const seg1 = document.getElementById('donut-seg-1');
+const seg2 = document.getElementById('donut-seg-2');
+if(seg1 && seg2) {
+const gitPct = Math.floor(((platformCounts['GitHub'] || 0) / data.length) * 100);
+const ytPct = Math.floor(((platformCounts['YouTube'] || 0) / data.length) * 100);
+seg1.style.strokeDasharray = ``${gitPct} 100; seg2.style.strokeDasharray ={gitPct}`;
+}
+
+// Render functional CSS bar charts layouts inside Telemetry Codex
+buildCssBarChart('chart-activities', activityCounts, data.length, 'var(--accent-creative)');
+buildCssBarChart('chart-platforms', platformCounts, data.length, 'var(--accent-technical)');
+
+// Render Ledger table grid entries array target
+renderLedgerTable(data);
+}
+
+function buildCssBarChart(containerId, countMap, total, color) {
+const container = document.getElementById(containerId);
+if(!container) return;
+container.innerHTML = "";
+Object.keys(countMap).forEach(key => {
+const pct = Math.floor((countMap[key] / total) * 100);
+const row = document.createElement('div');
+row.className = "bar-row";
+row.innerHTML = &lt;div class="bar-lbl"&gt;${key}</div>
+<div class="bar-track"><div class="bar-fill" style="width: ${pct}%; background: ${color};"></div></div>
+<div class="bar-val">${pct}%&lt;/div&gt;;
+container.appendChild(row);
+});
+}
+
+function renderLedgerTable(data) {
+const body = document.getElementById('table-body');
+if(!body) return;
+body.innerHTML = "";
+data.slice(0, 30).forEach(row => {
+const tr = document.createElement('tr');
+const tagClass = row.cognitive > 55 ? 'high' : 'low';
+tr.innerHTML = &lt;td style="font-family: var(--font-mono); font-size:0.8rem;"&gt;${row.timestamp}</td>
+<td>${row.age}&lt;/td&gt; &lt;td style="font-weight:600;"&gt;${row.platform}</td>
+<td style="font-family: var(--font-mono);">${row.screentime}h&lt;/td&gt; &lt;td&gt;${row.activity}</td>
+<td><span class="glow-tag ${tagClass}"&gt;${row.cognitive} Vector</span></td>
+`;
+body.appendChild(tr);
+});
+}
+
+/* --- TABLE COLUMN SORT SYSTEM ENGINE --- */
+let sortDirection = false;
+function sortTable(colIndex) {
+const data = initializeDatabase();
+const keys = ['timestamp', 'age', 'platform', 'screentime', 'activity', 'cognitive'];
+const targetKey = keys[colIndex];
+
+data.sort((a, b) => {
+let valA = a[targetKey];
+let valB = b[targetKey];
+if (typeof valA === 'string') return sortDirection ? valA.localeCompare(valB) : valB.localeCompare(valA);
+return sortDirection ? valA - valB : valB - valA;
+});
+sortDirection = !sortDirection;
+renderLedgerTable(data);
+}
+
+/* --- THE PURGE CORE DATABASE TIMEOUT ACTION --- */
+const purgeBtn = document.getElementById('purge-btn');
+let purgeTimeout = null;
+let holdInterval = null;
+let holdPercent = 0;
+
+if(purgeBtn) {
+purgeBtn.addEventListener('mousedown', () => {
+holdPercent = 0;
+document.getElementById('purge-progress').style.width = "0%";
+holdInterval = setInterval(() => {
+holdPercent += 5;
+document.getElementById('purge-progress').style.width = ``${holdPercent}%`;
+if(holdPercent >= 100) {
+clearInterval(holdInterval);
+executeDatabasePurge();
+}
+}, 100);
+});
+
+window.addEventListener('mouseup', () => {
+clearInterval(holdInterval);
+document.getElementById('purge-progress').style.width = "0%";
+});
+}
+
+function executeDatabasePurge() {
+localStorage.removeItem(STORAGE_KEY);
+initializeDatabase();
+renderAllDashboards();
+alert("Local storage runtime vectors successfully cleared and re-seeded.");
+}
+
+/* --- LEDGER TEXT INPUT REGEX ENGINE FILTER --- */
+const tableSearch = document.getElementById('table-search');
+if(tableSearch) {
+tableSearch.addEventListener('input', (e) => {
+const query = e.target.value.toLowerCase();
+const rows = document.querySelectorAll('#table-body tr');
+rows.forEach(row => {
+row.style.display = row.innerText.toLowerCase().includes(query) ? "" : "none";
+});
+});
+}
+
+/* --- TAB LOGIC SUBSTRUCTURE INTERACTION MATRIX --- */
+const tabNodes = document.querySelectorAll('.tab-node');
+tabNodes.forEach(tn => {
+tn.addEventListener('click', () => {
+tabNodes.forEach(n => n.classList.remove('active'));
+tn.classList.add('active');
+document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
+document.getElementById(tn.getAttribute('data-tab')).classList.add('active');
+});
+});
+
+/* --- SKILLBOT AI CONTEXT SIMULATOR REGEX SYSTEM --- */
+const chatInput = document.getElementById('chat-input');
+const chatSend = document.getElementById('chat-send');
+const chatBox = document.getElementById('chat-box');
+
+if(chatSend && chatInput) {
+chatSend.addEventListener('click', processChatSubmission);
+chatInput.addEventListener('keypress', (e) => { if(e.key === 'Enter') processChatSubmission(); });
+}
+
+function triggerPill(command) {
+chatInput.value = command;
+processChatSubmission();
+}
+
+function processChatSubmission() {
+const rawMsg = chatInput.value.trim();
+if(!rawMsg) return;
+
+appendChatMessage(rawMsg, 'user');
+chatInput.value = "";
+
+// Inject organic typing indicator asset
+const indicator = document.createElement('div');
+indicator.className = "chat-msg bot typing-indicator";
+indicator.id = "typing-temp";
+indicator.innerHTML = <div class="typing-dot"&gt;&lt;/div&gt;&lt;div class="typing-dot"&gt;&lt;/div&gt;&lt;div class="typing-dot"&gt;&lt;/div>;
+chatBox.appendChild(indicator);
+chatBox.scrollTop = chatBox.scrollHeight;
+
+setTimeout(() => {
+const tempNode = document.getElementById('typing-temp');
+if(tempNode) tempNode.remove();
+
+let botOutput = "Query format unclassified inside vector matrix maps. Try utilizing specific paths: /code-impact, /burnout-mitigation.";
+const norm = rawMsg.toLowerCase();
+
+if(norm.includes('code-impact') || norm.includes('code')) {
+botOutput = "ANALYSIS LOOP: Open source repository code activities accelerate systemic logic modeling parameters by an explicit 14% delta variance margin.";
+} else if(norm.includes('burnout')) {
+botOutput = "MITIGATION PARADIGM: Extreme exposure vectors exceeding 8.5 daily runtimes demand functional activity pattern modifications to offset cognitive asset degradation.";
+} else if(norm.includes('ecosystem')) {
+botOutput = "SYSTEM ANALYSIS: GitHub vectors represent optimal asset generation loops, while baseline media feeds profile standard distribution fields.";
+}
+
+appendChatMessage(botOutput, 'bot');
+}, 1200);
+}
+
+function appendChatMessage(txt, sender) {
+const bubble = document.createElement('div');
+bubble.className = chat-msg ${sender}`;
+bubble.innerText = txt;
+chatBox.appendChild(bubble);
+chatBox.scrollTop = chatBox.scrollHeight;
+}
+
+/* --- ARCHETYPE EXPLORER SEARCH ARCHITECTURE --- */
+const explorerSearch = document.getElementById('explorer-search');
+if(explorerSearch) {
+explorerSearch.addEventListener('input', (e) => {
+const q = e.target.value.toLowerCase();
+document.querySelectorAll('#explorer-grid .dossier-card').forEach(card => {
+const matches = card.getAttribute('data-tags').toLowerCase().includes(q) || card.innerText.toLowerCase().includes(q);
+card.style.display = matches ? "" : "none";
+});
+});
+}
+
+/* --- MODULE 8: MATRIX LESSONS REPOSITORY SIMULATOR --- */
+const lexiconPlatforms = [
+{ name: "LeetCode Systems", tax: "dev", desc: "Algorithmic logic environment engineering templates.", tags: ["Free", "Code"] },
+{ name: "Kaggle Core", tax: "quant", desc: "Data processing engineering fields and model analysis tracking vectors.", tags: ["Premium", "Data"] },
+{ name: "Vanguard Studio Engine", tax: "creative", desc: "Linear composite timeline modeling environments.", tags: ["Free", "Design"] },
+{ name: "Exercism Operations", tax: "dev", desc: "Isolated functional logic tracking arrays for multiple languages.", tags: ["Free", "Code"] }
+];
+
+function renderDirectory(filterTax = "all") {
+const container = document.getElementById('directory-container');
+if(!container) return;
+container.innerHTML = "";
+lexiconPlatforms.forEach(item => {
+if(filterTax !== "all" && item.tax !== filterTax) return;
+const card = document.createElement('div');
+card.className = "resource-card glass";
+card.innerHTML = &lt;div&gt; &lt;div class="resource-header"&gt; &lt;h3 style="font-size:1.1rem;"&gt;${item.name}</h3>
+</div>
+<div class="badge-row">
+latex
+{item.tags.map(t =&gt; `<span class="micro-badge"&gt;
+
+{t}</span>).join('')} &lt;/div&gt; &lt;p style="font-size:0.85rem; color:var(--text-secondary); margin-bottom:16px;"&gt;${item.desc}&lt;/p&gt; &lt;/div&gt; &lt;a href="#" class="resource-link" onclick="event.preventDefault();"&gt;Access Matrix Node ↗&lt;/a&gt;;
+container.appendChild(card);
+});
+}
+
+const taxonomyBtns = document.querySelectorAll('.taxonomy-btn');
+taxonomyBtns.forEach(btn => {
+btn.addEventListener('click', () => {
+taxonomyBtns.forEach(b => b.classList.remove('active'));
+btn.classList.add('active');
+renderDirectory(btn.getAttribute('data-tax'));
+});
+});
+
+/* --- INITIAL EXECUTION PIPELINE ASSEMBLY RUNTIME --- */
+document.addEventListener("DOMContentLoaded", () => {
+initializeDatabase();
+renderAllDashboards();
+renderDirectory();
+});
+</script>
+</body>
+</html>
